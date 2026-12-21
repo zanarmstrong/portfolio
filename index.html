@@ -409,6 +409,47 @@
       }
     }
 
+    /* Intro proof lines */
+    .proof {
+      max-width: 960px;
+      margin: 24px 0 28px;
+    }
+
+    .proof div {
+      padding: 10px 0;
+      border-top: 1px solid #e6e6e6;
+      line-height: 1.4;
+      font-size: 16px;
+    }
+
+    .proof div:last-child {
+      border-bottom: 1px solid #e6e6e6;
+    }
+
+    .proof dt {
+      font-weight: 700;
+      color: #333;
+    }
+
+    .proof dd {
+      margin: 0;
+      color: #575757;
+    }
+
+    .proof a {
+      color: #333;
+      text-decoration: underline;
+      text-decoration-color: #e07340;
+      text-underline-offset: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .proof div {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -426,9 +467,14 @@
     <div class="intro-text">
       <p>I create charts and graphs which change how people look at their data (literally). My focus on data viz for analysis leads to better decision making, data-driven questions, deeper understanding, and new discoveries.</p>
 
-      <p>My charts have been used by CEOs and SVPs in tech, the Dalai Lama, researchers at Google, scientists at Yale, Stanford, and UC Berkeley, public health officials in California and the CDC, and informed the White House's response to the mpox crisis. My work has been published by Scientific American, has contributed to research in PNAS, Nature Neuroscience, Science Advances, and Distill.pub, and has been exhibited at SFMOMA, Ars Electronica, and Cooper Hewitt.</p>
-
-      <p>I've taught Design of Data at Stanford's d.school, published viz research, mentored the ACLU's viz specialist, and spoken at OpenVisConf, Outlier, InfoPlus, IEEE Viz, SciPy, and JSM. My analytical perspective is grounded in my prior work as a Senior Financial Analyst at Google.</p>
+      <dl class="proof">
+        <div><dt>Charts used by</dt><dd>CEOs and SVPs in tech, researchers at Google, scientists at Stanford, UC Berkeley, and Yale, and public health officials in California and at the CDC</dd></div>
+        <div><dt>Published in</dt><dd><a href="https://www.pnas.org/doi/10.1073/pnas.2106042118">PNAS</a>, <a href="https://doi.org/10.1126/sciadv.aba9338">Science Advances</a>, <a href="https://blogs.scientificamerican.com/sa-visual/why-are-so-many-babies-born-around-8-00-a-m/">Scientific American</a>, <a href="https://distill.pub/2019/activation-atlas/">Distill.pub</a>, and <a href="https://research.google/pubs/pub42901/">IEEE InfoVis</a></dd></div>
+        <div><dt>Recognized by</dt><dd><a href="https://www.informationisbeautifulawards.com/showcase/2100">Information is Beautiful Awards</a> (Silver), with work exhibited at <a href="https://twitter.com/stamen/status/949422755438407680">SFMOMA</a>, <a href="https://www.cooperhewitt.org/2018/11/15/cooper-hewitt-and-cube-design-museum-to-co-organize-2019-design-triennial/">Cooper Hewitt</a>, and <a href="https://ars.electronica.art/center/en/understanding-ai/">Ars Electronica</a></dd></div>
+        <div><dt>Teaching &amp; talks</dt><dd>Design of Data at Stanford’s d.school, <a href="https://www.youtube.com/watch?v=lUT_N4eEAkM">posit::conf</a>, <a href="https://www.youtube.com/watch?v=rOj6_NiFAOQ">Outlier</a>, <a href="https://www.youtube.com/watch?v=IiF4-g001EQ">OpenVisConf</a>, IEEE Viz, and SciPy</dd></div>
+        <div><dt>Background</dt><dd>Data viz specialist in Google Research, helping scientists and machine learning experts understand their own data. Before that, a Senior Financial Analyst at Google, forecasting global revenue and presenting weekly to senior VPs.</dd></div>
+        <div><dt>Expertise</dt><dd>Time series, business analytics, Simpson’s paradox and mix effects, and data viz for science and public health</dd></div>
+      </dl>
 
       <p><strong>Interested in working together?</strong> <a href="mailto:hi.zanarmstrong@gmail.com">Get in touch</a>.</p>
 
