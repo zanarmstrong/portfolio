@@ -412,7 +412,7 @@
       flex: 0 0 100%;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px 28px;
+      gap: 64px 36px;
       align-items: start;
       margin-top: 16px;
     }
@@ -438,23 +438,24 @@
 
     .work img {
       width: 100%;
+      border: 1px solid #e2e2e2;
     }
 
     .work h3 {
-      margin: 12px 0 0;
+      margin: 8px 0 0;
       font-size: 18px;
       line-height: 1.3;
     }
 
     .work .where,
     .viewer .where {
-      margin: 3px 0 0;
+      margin: 2px 0 0;
       font-size: 15px;
       color: #6b6b6b;
     }
 
     .work .blurb {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
     }
 
     .js .work .more {
@@ -1221,7 +1222,7 @@
     function stack(grid) {
       var style = getComputedStyle(grid);
       var columns = style.gridTemplateColumns.split(' ').length;
-      var gap = 32;
+      var gap = 64;
       var cards = [].slice.call(grid.children);
       grid.style.rowGap = columns > 1 ? '0' : '';
       grid.style.gridAutoRows = columns > 1 ? '1px' : '';
