@@ -407,6 +407,135 @@
       }
     }
 
+    /* Project cards: stacked columns, details open on click */
+    .work-grid {
+      flex: 0 0 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px 28px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .work .open {
+      display: block;
+      color: #333;
+    }
+
+    .work .open:hover {
+      text-decoration: none;
+    }
+
+    .work .open:hover h3 {
+      color: #c4561f;
+    }
+
+    .work .open:focus-visible {
+      outline: 3px solid #e07340;
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    .work img {
+      width: 100%;
+    }
+
+    .work h3 {
+      margin: 12px 0 0;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .work .where,
+    .viewer .where {
+      margin: 3px 0 0;
+      font-size: 15px;
+      color: #6b6b6b;
+    }
+
+    .work .blurb {
+      margin: 8px 0 0;
+    }
+
+    .js .work .more {
+      display: none;
+    }
+
+    .work .more .full {
+      display: none;
+    }
+
+    .approach {
+      flex: 0 0 100%;
+      margin-bottom: 12px;
+    }
+
+    .approach summary {
+      cursor: pointer;
+      font-size: 16px;
+      color: #0066cc;
+    }
+
+    .viewer {
+      width: min(760px, calc(100vw - 24px));
+      max-height: calc(100vh - 32px);
+      padding: 28px;
+      border: 0;
+      border-top: 6px solid #e07340;
+      border-radius: 6px;
+      overflow-y: auto;
+    }
+
+    .viewer::backdrop {
+      background: rgba(17, 17, 17, 0.75);
+    }
+
+    .viewer h3 {
+      margin: 0 48px 0 0;
+      font-size: 24px;
+      line-height: 1.25;
+      outline: none;
+    }
+
+    .viewer .full {
+      margin: 18px 0;
+    }
+
+    .viewer .full img {
+      max-height: 60vh;
+      width: auto;
+    }
+
+    .viewer .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      font-size: 32px;
+      line-height: 1;
+      color: #333;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .work-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .work-grid.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -530,167 +659,393 @@
 
     <div class="section">
       <h2>Selected work</h2>
+      <p>While some data visualization specialists are focused on effective communication and storytelling with data, much of my work is aimed at helping domain experts better use data to inform decisions or make new discoveries.</p>
+      <details class="approach">
+        <summary>More about how I work with scientists</summary>
+        <p>For example, as a member of the <a href="https://research.google/teams/applied-science/">Google Applied Science</a> team I contributed to research on <a href="https://ai.googleblog.com/2020/06/unlocking-chemome-with-dna-encoded.html">drug discovery</a>, materials science, <a href="https://doi.org/10.1177/2472555219857715">automating insight from biological images</a>, <a href="https://ai.googleblog.com/2017/07/so-there-i-was-firing-megawatt-plasma.html">fusion</a>, improving scientific computing with machine learning, and more. While I sometimes consulted on scientific communication, my focus was not about communicating results. Rather, it was about working with the scientists during the discovery and analysis process: advising, prototyping, performing viz-based analysis, and building analysis tools. Success was defined as visualizations changing the scientific decisions (which model is chosen, what experiment to perform, how to change experimental conditions, etc.), directly leading to a discovery, or using scientific data to inform a "real-world" decision.</p>
+      </details>
 
-      <div class="entry">
-        <h4>Distill.pub</h4>
-        <p class="author">Activation Atlas</p>
-        <a href="https://distill.pub/2019/activation-atlas/"><img src="images/atlas.webp" alt="Activation Atlas visualization showing AI model feature maps"/></a>
-        <p>The Activation Atlas helps us see through the eyes of a model, not just showing how it responds to a specific input but providing a map of what is "seeable" at each layer. This work was led by Shan Carter; I contributed to the interactives and analysis.</p>
-        <p>Published in the AI research journal Distill.pub, and exhibited in Ars Electronica's Understanding AI exhibit.</p>
-      
-        <div class="learnmore">
-          <h5>Links</h5>
-          <p><a href="https://distill.pub/2019/activation-atlas/">Activation Atlas</a></p>
-          <p><a href="https://ars.electronica.art/center/en/understanding-ai/">Understanding AI Exhibit</a></p>
-        </div>
-      </div>
-
-      <div class="entry">
-        <h4>Stanford's d.school</h4>
-        <p class="author">Taught "Design of Data"</p>
-        <img src="images/designofdata.webp" alt="Design of Data course at Stanford d.school"/>
-        <p class="credit">Created by student Sarah Ann Li-Shen Teaw</p>
-        <p>In collaboration with Catherine Madden and Irene Alisjahbana, I taught a 10-week course at Stanford's d.school in fall 2024. Our students included both undergraduate and graduate students.</p>
+      <div class="work-grid">
+        <article class="work lead" id="babies">
+          <a class="open" href="#babies">
+            <img src="images/babiesshort.webp" alt="Why are So Many Babies Born Around 8am visualization in Scientific American" width="590" height="340" loading="lazy">
+            <h3>Why are so many babies born around 8am?</h3>
+          </a>
+          <p class="where">Scientific American. Silver, Information is Beautiful Awards</p>
+          <p class="blurb">Nadieh Bremer and I looked at minutes, hours, days, and weeks to show a story that is lost when the data is aggregated.</p>
+          <div class="more">
+            <div class="full"><a href="https://blogs.scientificamerican.com/sa-visual/why-are-so-many-babies-born-around-8-00-a-m/"><img src="images/babiesshort.webp" alt="Why are So Many Babies Born Around 8am visualization in Scientific American" width="590" height="340" loading="lazy"></a></div>
+          <p>It is common to aggregate data over time when striving for simplicity. Nadieh Bremer and I showed how sometimes the story is revealed in the details: minutes, hours, days, and weeks.</p>
           <div class="learnmore">
-          <h5>Links</h5>
-          <p><a href="https://dschool.stanford.edu/">Stanford d.school</a></p>
-          <p><a href="https://nightingaledvs.com/healing-through-data-visualization/">Example of student work</a></p>
-        </div>
-      </div>    
+            <h5>Publication</h5>
+            <p><a href="https://blogs.scientificamerican.com/sa-visual/why-are-so-many-babies-born-around-8-00-a-m/">Scientific American</a></p>
+          </div>
+          <div class="learnmore">
+            <h5>About the Viz</h5>
+            <p><a href="https://www.informationisbeautifulawards.com/showcase/2100">Kantar Awards</a></p>
+            <p><a href="https://dataviztoday.com/shownotes/02">Featured on Data Viz Today podcast</a></p>
+            <p><a href="https://medium.com/@zanarmstrong/story-behind-the-viz-the-baby-spike-21d0cd7bc54f">Zan's Story Behind the Viz</a></p>
+            <p><a href="https://www.visualcinnamon.com/2017/10/creating-baby-births-visual/">Nadieh's Story Behind the Viz</a></p>
+            <p><a href="https://www.amycesal.com/day-doh-viz/when-are-babies-born">Recreated in Play-Doh by Amy Cesal</a></p>
+          </div>
+          </div>
+        </article>
 
-      <div class="entry">
-        <h4>SFMOMA, Cooper Hewitt, Cube</h4>
-        <p class="author">Metagenomics with Stamen Design, UC Berkeley</p>
-        <a href="https://stamen.com/work/banfield/"><img src="images/metaga.webp" alt="Metagenomics visualization exhibited at SFMOMA and Cooper Hewitt"/></a>
-        <p>Originally created for researchers at UC Berkeley to study the genetics of micro-ecosystems like the gut of an infant, the inside of a nuclear reactor, or between a dolphin's teeth, this visualization was also embraced by the art & design community.</p>
-        <p>My favorite part was the bold colors. They met a scientific need: despite being close numerically, the values 0 and 1 were shown in black and bright colors, respectively, due to the scientific context that "none" and "at least 1" were conceptual opposites.</p>
-        <div class="learnmore">
-          <h5>Read more</h5>
-          <p><a href="https://stamen.com/work/banfield/">Stamen Design Blog</a></p>
-          <p><a href="https://twitter.com/stamen/status/949422755438407680">SFMOMA: Designed in California</a></p>
-          <p><a href="https://www.cooperhewitt.org/2018/11/15/cooper-hewitt-and-cube-design-museum-to-co-organize-2019-design-triennial/">2019 Design Triennial Announcement</a></p>
-        </div>
-      </div>
+        <article class="work lead" id="materials">
+          <a class="open" href="#materials">
+            <img src="images/jcap.webp" alt="Materials science research visualization with 48 line charts" width="1050" height="661" loading="lazy">
+            <h3>48 line charts that led to an unexpected discovery</h3>
+          </a>
+          <p class="where">Google Applied Science. Published in PNAS</p>
+          <p class="blurb">My first attempt, a beautiful 3D surface, was useless for analysis. These charts show 10x more data and informed key research decisions.</p>
+          <div class="more">
+            <div class="full"><a href="https://www.pnas.org/doi/10.1073/pnas.2106042118"><img src="images/jcap.webp" alt="Materials science research visualization with 48 line charts" width="1050" height="661" loading="lazy"></a></div>
+          <p>My first attempt was a beautiful, interactive 3D surface. Unfortunately, it was useless for analyzing the data. Instead, these 48 line charts show 10x more data and focus attention on the most important attributes of the data. Most importantly, the tool informed key research decisions and led to discovering an unexpected scientific phenomenon.</p>
+          <p>My contributions led to being an author in scientific research published in Proceedings of the National Academy of Sciences (PNAS), the world's second most cited scientific journal.</p>
+          <div class="learnmore">
+            <h5>Published Research</h5>
+            <p><a href="https://www.pnas.org/doi/10.1073/pnas.2106042118">Discovery of complex oxides via automated experiments and data science</a></p>
+            <h5>Discussing the visualization techniques</h5>
+            <p><a href="https://www.youtube.com/watch?v=p8EtCUyLxIE&amp;t=882s">Data Vis for Analysis</a></p>
+          </div>
+          </div>
+        </article>
 
+        <article class="work lead" id="wastewater">
+          <a class="open" href="#wastewater">
+            <img src="images/covid.webp" alt="SARS-CoV-2 wastewater monitoring visualization" width="1050" height="592" loading="lazy">
+            <h3>Tracking disease through wastewater</h3>
+          </a>
+          <p class="where">Stanford University. Data covered by the LA Times</p>
+          <p class="blurb">This data has shaped decisions by public health officials, and by doctors choosing which drugs to use.</p>
+          <div class="more">
+            <div class="full"><img src="images/covid.webp" alt="SARS-CoV-2 wastewater monitoring visualization" width="1050" height="592" loading="lazy"></div>
+          <p>When infected with a disease, we poop fragments of the viral RNA. Sampling sewage and isolating/sequencing the extracted genes therefore provides unique insight into community-level transmission of infectious diseases, including Covid-19. Because "everybody contributes" their poop to the sewage system, tracking viral fragments in wastewater provides data that doesn't rely on individual people going to doctors to get official tests.</p>
+          <p>This <a href="https://www.latimes.com/california/story/2022-03-21/sewage-surveillance-covid-infectious-diseases-future">LA Times article</a> demonstrates the impact that this data has already had on the decisions of public health officials and of doctors making decisions about which drugs they should use to treat patients based on which variant is predominant.</p>
+          </div>
+        </article>
 
-      <div class="entry">
-        <h4>Information is Beautiful - Silver Award</h4>
-        <p class="title">Why Are So Many Babies Born Around 8am?</p>
-        <p class="author">Scientific American</p>
-        <a href="https://blogs.scientificamerican.com/sa-visual/why-are-so-many-babies-born-around-8-00-a-m/"><img src="images/babiesshort.webp" alt="Why are So Many Babies Born Around 8am visualization in Scientific American"/></a>
-        <p>It is common to aggregate data over time when striving for simplicity. Nadieh Bremer and I showed how sometimes the story is revealed in the details: minutes, hours, days, and weeks.</p>
-        <div class="learnmore">
-          <h5>Publication</h5>
-          <p><a href="https://blogs.scientificamerican.com/sa-visual/why-are-so-many-babies-born-around-8-00-a-m/">Scientific American</a></p>
-        </div>
-        <div class="learnmore">
-          <h5>About the Viz</h5>
-          <p><a href="https://www.informationisbeautifulawards.com/showcase/2100">Kantar Awards</a></p>
-          <p><a href="https://dataviztoday.com/shownotes/02">Featured on Data Viz Today podcast</a></p>
-          <p><a href="https://medium.com/@zanarmstrong/story-behind-the-viz-the-baby-spike-21d0cd7bc54f">Zan's Story Behind the Viz</a></p>
-          <p><a href="https://www.visualcinnamon.com/2017/10/creating-baby-births-visual/">Nadieh's Story Behind the Viz</a></p>
-          <p><a href="https://www.amycesal.com/day-doh-viz/when-are-babies-born">Recreated in Play-Doh by Amy Cesal</a></p>
-        </div>
-      </div>
+        <article class="work" id="metagenomics">
+          <a class="open" href="#metagenomics">
+            <img src="images/metaga.webp" alt="Metagenomics visualization exhibited at SFMOMA and Cooper Hewitt" width="924" height="560" loading="lazy">
+            <h3>Mapping the genetics of micro-ecosystems</h3>
+          </a>
+          <p class="where">UC Berkeley, with Stamen Design. Exhibited at SFMOMA and Cooper Hewitt</p>
+          <div class="more">
+            <div class="full"><a href="https://stamen.com/work/banfield/"><img src="images/metaga.webp" alt="Metagenomics visualization exhibited at SFMOMA and Cooper Hewitt" width="924" height="560" loading="lazy"></a></div>
+          <p>Originally created for researchers at UC Berkeley to study the genetics of micro-ecosystems like the gut of an infant, the inside of a nuclear reactor, or between a dolphin's teeth, this visualization was also embraced by the art & design community.</p>
+          <p>My favorite part was the bold colors. They met a scientific need: despite being close numerically, the values 0 and 1 were shown in black and bright colors, respectively, due to the scientific context that "none" and "at least 1" were conceptual opposites.</p>
+          <div class="learnmore">
+            <h5>Read more</h5>
+            <p><a href="https://stamen.com/work/banfield/">Stamen Design Blog</a></p>
+            <p><a href="https://twitter.com/stamen/status/949422755438407680">SFMOMA: Designed in California</a></p>
+            <p><a href="https://www.cooperhewitt.org/2018/11/15/cooper-hewitt-and-cube-design-museum-to-co-organize-2019-design-triennial/">2019 Design Triennial Announcement</a></p>
+          </div>
+          </div>
+        </article>
 
+        <article class="work" id="activation-atlas">
+          <a class="open" href="#activation-atlas">
+            <img src="images/atlas.webp" alt="Activation Atlas visualization showing AI model feature maps" width="794" height="828" loading="lazy">
+            <h3>Seeing through the eyes of an AI model</h3>
+          </a>
+          <p class="where">Activation Atlas, Distill.pub. Exhibited at Ars Electronica</p>
+          <div class="more">
+            <div class="full"><a href="https://distill.pub/2019/activation-atlas/"><img src="images/atlas.webp" alt="Activation Atlas visualization showing AI model feature maps" width="794" height="828" loading="lazy"></a></div>
+          <p>The Activation Atlas helps us see through the eyes of a model, not just showing how it responds to a specific input but providing a map of what is "seeable" at each layer. This work was led by Shan Carter; I contributed to the interactives and analysis.</p>
+          <p>Published in the AI research journal Distill.pub, and exhibited in Ars Electronica's Understanding AI exhibit.</p>
+          <div class="learnmore">
+            <h5>Links</h5>
+            <p><a href="https://distill.pub/2019/activation-atlas/">Activation Atlas</a></p>
+            <p><a href="https://ars.electronica.art/center/en/understanding-ai/">Understanding AI Exhibit</a></p>
+          </div>
+          </div>
+        </article>
 
-      <div class="entry">
-        <h4>IEEE InfoVis</h4>
-        <p class="author">Research: Visualizing Mix</p>
-        <a href="https://research.google/pubs/pub42901/"><img src="images/comet.webp" alt="Comet chart for visualizing Simpson's Paradox and mix effects"/></a>
-        <p>Simpson's Paradox is an extreme version of a notoriously confusing effect in which aggregate numbers seem to contradict more detailed statistics. The "comet chart" is a special type of scatterplot to reveal "changes in mix". In addition to showing the metric of interest on the y-axis, it also shows the <em>size</em> of each subgroup on the x-axis. It's immediately obvious if comets are all "streaking together", going all different directions, or if there is some correlation between where the comets are spatially and how they are changing.</p>
-        <div class="learnmore">
-          <h5>Research Publication</h5>
-          <p><a href="https://research.google/pubs/pub42901/">Visualizing Mix Effects and Simpson's Paradox</a>, in collaboration with Martin Wattenberg</p>
-        </div>
-        <div class="learnmore">
-          <h5>Presentations</h5>
-          <p><a href="https://docs.google.com/presentation/d/1glF_JcGVRIahzfrYyw9OKDDB9eWeUxpfD2vCDJTkTqo/edit">InfoVis: Slides</a></p>
-          <p><a href="https://docs.google.com/presentation/d/1jRnI2MTChx847V0d2_NFEk9DgHAxcF8OcsG4_z6ObMQ/edit#slide=id.g1cd892e7b0_0_505">Comet Chart & Gerrymandering: Slides</a></p>
-          <h5>Examples with Code</h5>
-          <p><a href="https://observablehq.com/@fil/comet-chart">D3 / Observable, by @Fil</a></p>
-          <p><a href="https://observablehq.com/@dkapitan/comet-charts-in-altair">Altair / Observable, by Daniel Kapitan</a></p>
-          <p><a href="https://gist.github.com/zanarmstrong/6c2855a34f504029847485c690692e75">R with ggplot</a></p>
-          <p><a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/0f3f39deed0ee1653354/index.html">D3 (v3)</a></p>
-        </div>
-      </div>
+        <article class="work" id="comet-chart">
+          <a class="open" href="#comet-chart">
+            <img src="images/comet.webp" alt="Comet chart for visualizing Simpson's Paradox and mix effects" width="752" height="606" loading="lazy">
+            <h3>A chart that reveals Simpson's Paradox</h3>
+          </a>
+          <p class="where">Google. Published at IEEE InfoVis</p>
+          <div class="more">
+            <div class="full"><a href="https://research.google/pubs/pub42901/"><img src="images/comet.webp" alt="Comet chart for visualizing Simpson's Paradox and mix effects" width="752" height="606" loading="lazy"></a></div>
+          <p>Simpson's Paradox is an extreme version of a notoriously confusing effect in which aggregate numbers seem to contradict more detailed statistics. The "comet chart" is a special type of scatterplot to reveal "changes in mix". In addition to showing the metric of interest on the y-axis, it also shows the <em>size</em> of each subgroup on the x-axis. It's immediately obvious if comets are all "streaking together", going all different directions, or if there is some correlation between where the comets are spatially and how they are changing.</p>
+          <div class="learnmore">
+            <h5>Research Publication</h5>
+            <p><a href="https://research.google/pubs/pub42901/">Visualizing Mix Effects and Simpson's Paradox</a>, in collaboration with Martin Wattenberg</p>
+          </div>
+          <div class="learnmore">
+            <h5>Presentations</h5>
+            <p><a href="https://docs.google.com/presentation/d/1glF_JcGVRIahzfrYyw9OKDDB9eWeUxpfD2vCDJTkTqo/edit">InfoVis: Slides</a></p>
+            <p><a href="https://docs.google.com/presentation/d/1jRnI2MTChx847V0d2_NFEk9DgHAxcF8OcsG4_z6ObMQ/edit#slide=id.g1cd892e7b0_0_505">Comet Chart & Gerrymandering: Slides</a></p>
+            <h5>Examples with Code</h5>
+            <p><a href="https://observablehq.com/@fil/comet-chart">D3 / Observable, by @Fil</a></p>
+            <p><a href="https://observablehq.com/@dkapitan/comet-charts-in-altair">Altair / Observable, by Daniel Kapitan</a></p>
+            <p><a href="https://gist.github.com/zanarmstrong/6c2855a34f504029847485c690692e75">R with ggplot</a></p>
+            <p><a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/0f3f39deed0ee1653354/index.html">D3 (v3)</a></p>
+          </div>
+          </div>
+        </article>
 
-      <div class="entry">
-        <h4>Beyond Explore & Explain</h4>
-        <p class="author">Outlier Conference 2025</p>
-        <a href="https://www.youtube.com/watch?v=rOj6_NiFAOQ"><img src="images/beyondexploreexplain.webp" alt="Beyond Explore and Explain: Diagnostic Charts and the Question Dimension"/></a>
-        <p>This talk expands the classic explore/explain paradigm of data viz by adding "diagnostic charts", the charts you use again and again each time you have new data come in. Discover how focusing on the questions you need answered can make your data visualizations more effective and impactful.</p>
-        <div class="learnmore">
-          <h5>Presentation</h5>
-          <p><a href="https://www.youtube.com/watch?v=rOj6_NiFAOQ">Video</a></p>
-          <p><a href="https://www.figma.com/deck/A4J10RYl6wrzDwBWpRgzz9/Outlier--beyond-explore-explain">Slides</a></p>
-        </div>
-      </div>
+        <article class="work" id="malaria">
+          <a class="open" href="#malaria">
+            <img src="images/malaria.webp" alt="Malaria drug discovery data visualization" width="1050" height="362" loading="lazy">
+            <h3>Searching for new malaria drugs</h3>
+          </a>
+          <p class="where">Google Applied Science. Published in Science Advances</p>
+          <div class="more">
+            <div class="full"><a href="https://doi.org/10.1126/sciadv.aba9338"><img src="images/malaria.webp" alt="Malaria drug discovery data visualization" width="1050" height="362" loading="lazy"></a></div>
+          <p>Over the course of three years, I worked closely with scientists and ML experts as they built models to create new methods in the effort to find new anti-malarial drugs.</p>
+          <p>In the scientific context, authorship is reserved for contributions to the scientific results. So, my inclusion as a contributing author indicates the critical role visualization played in this work.</p>
+          <div class="learnmore">
+            <h5>Publication</h5>
+            <p><a href="https://doi.org/10.1126/sciadv.aba9338">Science Advances</a></p>
+          </div>
+          </div>
+        </article>
 
-      <div class="entry">
-        <h4>OpenVisConf</h4>
-        <p class="author">Everything is Seasonal</p>
-        <a href="https://www.youtube.com/watch?v=IiF4-g001EQ"><img src="images/seasonal.webp" alt="Everything is Seasonal talk at OpenVisConf"/></a>
-        <p>In this talk you'll learn why your commute is worse in November than June, why so many babies are born around 8am, and why it's almost always a terrible idea to look at monthly data.</p>
-        <div class="learnmore">
-          <h5>Presentation</h5>
-          <p><a href="https://www.youtube.com/watch?v=IiF4-g001EQ">Video</a></p>
-          <p><a href="https://slides.com/zanarmstrong/everything-is-seasonal">Slides</a></p>
-        </div>
-      </div>
-      
+        <article class="work" id="time-series">
+          <a class="open" href="#time-series">
+            <img src="images/facetsNotColor.webp" alt="Analyzing time series data with small multiples instead of color" width="1050" height="1016" loading="lazy">
+            <h3>Six stories about hourly, daily, and seasonal patterns</h3>
+          </a>
+          <p class="where">Observable</p>
+          <div class="more">
+            <div class="full"><a href="https://observablehq.com/@observablehq/-/collection/analyzing-time-series-data"><img src="images/facetsNotColor.webp" alt="Analyzing time series data with small multiples instead of color" width="1050" height="1016" loading="lazy"></a></div>
+          <p>At Observable, I led this project to illustrate how we can literally change how we look at our data to more effectively analyze data heavily influenced by hour-of-day, day-of-week, and season-of-year patterns. This work was done in collaboration with Ian Johnson and Mike Freeman. Through a series of 6 "stories" we showcase techniques that can be applied to any dataset with values measured each hour or day.</p>
+          <div class="learnmore">
+            <h5>Publication</h5>
+            <p><a href="https://observablehq.com/@observablehq/-/collection/analyzing-time-series-data">Analyzing Time Series collection</a></p>
+          </div>
+          </div>
+        </article>
 
-      <div class="entry">
-        <h4>Outlier, Data Visualization Society</h4>
-        <p class="author">Three Simple, Flexible "Tools"</p>
-        <a href="https://www.youtube.com/watch?v=W02ZlvulHSY"><img src="images/outlier.webp" alt="Three Simple Flexible Tools talk at Outlier conference"/></a>
-        <p>This talk introduces the three simple, flexible "tools" of data visualization: making color meaningful, using small multiples, and making order matter. Furthermore, it shows <em>why</em> these tools are so powerful to reveal information that might have been visible, but not noticeable or attention-grabbing. Most importantly, it demonstrates how practitioners can use these principles to bring their own domain expertise or understanding of the question into their visualizations, and to make their implicit assumptions explicit.</p>
-        <div class="learnmore">
-          <h5>Links</h5>
-          <p><a href="https://www.youtube.com/watch?v=W02ZlvulHSY">Presentation</a></p>
-          <p><a href="https://observablehq.com/@observablehq/examples-three-simple-flexible-tools">Featured visualizations</a></p>
-        </div>
+        <article class="work" id="brain">
+          <a class="open" href="#brain">
+            <img src="images/yale.webp" alt="Gene expression in the brain visualization for Yale University" width="750" height="547" loading="lazy">
+            <h3>Gene expression in the brain, by cell type</h3>
+          </a>
+          <p class="where">Yale University</p>
+          <div class="more">
+            <div class="full"><a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/9421e4a7226a4c0b3188db3a2df0d7f1/index.html"><img src="images/yale.webp" alt="Gene expression in the brain visualization for Yale University" width="750" height="547" loading="lazy"></a></div>
+          <p>The design emphasized the importance of the two features that made this dataset special: quantitative accuracy and gene expression assayed by cell type.</p>
+          <p>This visualization played a role in the analysis leading to <a href="https://pubmed.ncbi.nlm.nih.gov/29184206/">A multiregional proteomic survey of the postnatal human brain</a> published in Nature Neuroscience</p>
+          <div class="learnmore">
+            <h5>Link</h5>
+            <p><a href="https://cns-celltype-expression.omics.kitchen/#celltypes=&brush=0">Live Tool</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="algae">
+          <a class="open" href="#algae">
+            <img src="images/algae.webp" alt="ML feature space visualization for algae cultivation optimization" width="699" height="656" loading="lazy">
+            <h3>Finding what makes algae grow best</h3>
+          </a>
+          <p class="where">Google. Viz and machine learning</p>
+          <div class="more">
+            <div class="full"><a href="https://www.biorxiv.org/content/10.1101/2021.08.06.453272v1"><img src="images/algae.webp" alt="ML feature space visualization for algae cultivation optimization" width="699" height="656" loading="lazy"></a></div>
+          <p>A common problem in ML is understanding the interconnected relationships among 3 to 20 potential features in a dataset to identify what combinations of features most affect a "score" variable. My key data visualization insight was identifying that if we discretized the continuous score function into "bad, meh, good, better, and best" categories we could much more effectively use color and small multiples to scan the space of pairwise interactions. This was especially important in this study where the ML algorithms informed growing conditions for algae, so measuring the effectiveness of a particular set of parameters was costly and time-consuming because it required actually growing the algae in the lab.</p>
+          <div class="learnmore">
+            <h5>Research</h5>
+            <p><a href="https://www.biorxiv.org/content/10.1101/2021.08.06.453272v1">Machine Learning Optimization of Photosynthetic Microbe Cultivation and Recombinant Protein Production</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="best-practices">
+          <a class="open" href="#best-practices">
+            <img src="images/rapha.webp" alt="Chart showing how test accuracy changes when data augmentation is turned off" width="1050" height="286" loading="lazy">
+            <h3>Changing how scientists make charts</h3>
+          </a>
+          <p class="where">Google. Developing and teaching best practices</p>
+          <div class="more">
+            <div class="full"><a href="https://arxiv.org/abs/2002.08973"><img src="images/rapha.webp" alt="Chart showing how test accuracy changes when data augmentation is turned off" width="1050" height="286" loading="lazy"></a></div>
+          <p>My work is not just about specific charts, but also about identifying new best practices and changing how researchers think about using viz more effectively in their own work.</p>
+          <div class="learnmore">
+            <h5>Testimonial</h5>
+            <p><em>"That was probably one of the most valuable hours that I spent in my entire time at
+          [Google] X, completely shifted my thinking on how I do figures and what is important. Zan's skillset is unique in my experience."</em></p>
+          <p>- Sylvia Smullin - Physicist and ML Researcher</p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="communication">
+          <a class="open" href="#communication">
+            <img src="images/bangbang.webp" alt="Scientific communication visualization example" width="1050" height="420" loading="lazy">
+            <h3>Helping researchers communicate their results</h3>
+          </a>
+          <p class="where">Google Applied Science. Advising</p>
+          <div class="more">
+            <div class="full"><a href="https://www.nature.com/articles/s41598-019-47148-x"><img src="images/bangbang.webp" alt="Scientific communication visualization example" width="1050" height="420" loading="lazy"></a></div>
+          <p>While my primary role on the Applied Science team was creating visualizations for analysis & discovery, I also advised researchers across the team on how to more effectively communicate their results.</p>
+          <p>The "curse of knowledge" bias is especially challenging in transitioning from analysis to communication: once you know what's important about the data in the chart, it's hard to imagine that someone else looking at the same chart wouldn't see the same thing.</p>
+          <div class="learnmore">
+            <h5>Featured Publications</h5>
+            <p class="sci"><a href="https://www.nature.com/articles/s41598-019-47148-x">Optimization of Molecules via Deep Reinforcement Learning</a></p>
+            <p class="sci"><a href="https://doi.org/10.1126/sciadv.aaz1708">A Bayesian experimental autonomous researcher for mechanical design.</a></p>
+            <p class="sci"><a href="https://research.google/pubs/pub49247/">Machine learning on DNA-encoded libraries: A new paradigm for hit-finding</a></p>
+            <p class="sci"><a href="https://research.google/pubs/pub49097/">Quantum Optimization with a Novel Gibbs Objective Function and Ansatz Architecture Search</a></p>
+            <p class="sci"><a href="https://research.google/pubs/pub49488/">Investigating Quantum Approximate Optimization Algorithms under Bang-bang Protocols</a></p>
+            <p class="sci"><a href="https://www.biorxiv.org/content/10.1101/2020.11.13.380576v1.full.pdf">Deep learning and automated Cell Painting reveal Parkinson's disease-specific signatures in primary patient fibroblasts</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="covid">
+          <a class="open" href="#covid">
+            <img src="images/mobility.webp" alt="Google Community Mobility Reports visualization" width="1050" height="426" loading="lazy">
+            <h3>Putting Covid-19 data in context</h3>
+          </a>
+          <p class="where">Google. Founder of the Data Viz Hub</p>
+          <div class="more">
+            <div class="full"><img src="images/mobility.webp" alt="Google Community Mobility Reports visualization" width="1050" height="426" loading="lazy"></div>
+          <p>In March of 2020, I founded and led the Data Viz Hub: a group of Googlers with data viz skills lending their expertise to projects across Google related to Covid-19. For example, our group contributed to the Google Search and News teams' visualizations of covid statistics.</p>
+          <p>Additionally, <a href="https://roadtolarissa.com/">Adam Pearce</a> and I collaborated to create  <a href="https://support.google.com/covid19-mobility/answer/9825414?hl=en&ref_topic=9822927">visualizations</a> and <a href="https://support.google.com/covid19-mobility/checklist/9834261?hl=en&ref_topic=9822927">thought questions</a> to contextualize the data in Google's Community Mobility Reports.</p>
+          </div>
+        </article>
       </div>
     </div>
 
-    <div  class="section">
+    <div class="section">
+      <h2>Talks & teaching</h2>
 
-      <h2>Data Visualization for Science, Analysis, & Decision Making</h2>
-      <p>While some data visualization specialists are focused on effective communication and storytelling with data, much of my work is aimed at helping domain experts better use data to inform decisions or make new discoveries. For example, as a member of the <a href="https://research.google/teams/applied-science/">Google Applied Science</a> team I contributed to research on <a href="https://ai.googleblog.com/2020/06/unlocking-chemome-with-dna-encoded.html">drug discovery</a>, materials science, <a href="https://doi.org/10.1177/2472555219857715">automating insight from biological images</a>, <a href="https://ai.googleblog.com/2017/07/so-there-i-was-firing-megawatt-plasma.html">fusion</a>, improving scientific computing with machine learning, and more. While I sometimes consulted on scientific communication, my focus was not about communicating results. Rather, it was about working with the scientists during the discovery and analysis process: advising, prototyping, performing viz-based analysis, and building analysis tools. Success was defined as visualizations changing the scientific decisions (which model is chosen, what experiment to perform, how to change experimental conditions, etc.), directly leading to a discovery, or using scientific data to inform a "real-world" decision.</p>
-      
-      <div class="entry">
-        <h4>Searching for New Malaria Drugs</h4>
-        <p class="author">Google Applied Science: Malaria</p>
-        <a href="https://doi.org/10.1126/sciadv.aba9338"><img src="images/malaria.webp" alt="Malaria drug discovery data visualization"/></a>
-        <p>Over the course of three years, I worked closely with scientists and ML experts as they built models to create new methods in the effort to find new anti-malarial drugs.</p>
-        <p>In the scientific context, authorship is reserved for contributions to the scientific results. So, my inclusion as a contributing author indicates the critical role visualization played in this work.</p>
-        
-        <div class="learnmore">
-          <h5>Publication</h5>
-          <p><a href="https://doi.org/10.1126/sciadv.aba9338">Science Advances</a></p>
-        </div>
+      <div class="work-grid four">
+        <article class="work" id="design-of-data">
+          <a class="open" href="#design-of-data">
+            <img src="images/designofdata.webp" alt="Design of Data course at Stanford d.school" width="1050" height="787" loading="lazy">
+            <h3>Design of Data, a 10-week course</h3>
+          </a>
+          <p class="where">Stanford's d.school</p>
+          <div class="more">
+            <div class="full"><img src="images/designofdata.webp" alt="Design of Data course at Stanford d.school" width="1050" height="787" loading="lazy"></div>
+          <p class="credit">Created by student Sarah Ann Li-Shen Teaw</p>
+          <p>In collaboration with Catherine Madden and Irene Alisjahbana, I taught a 10-week course at Stanford's d.school in fall 2024. Our students included both undergraduate and graduate students.</p>
+            <div class="learnmore">
+            <h5>Links</h5>
+            <p><a href="https://dschool.stanford.edu/">Stanford d.school</a></p>
+            <p><a href="https://nightingaledvs.com/healing-through-data-visualization/">Example of student work</a></p>
+          </div>
+          </div>
+        </article>
 
+        <article class="work" id="beyond-explore-explain">
+          <a class="open" href="#beyond-explore-explain">
+            <img src="images/beyondexploreexplain.webp" alt="Beyond Explore and Explain: Diagnostic Charts and the Question Dimension" width="950" height="1192" loading="lazy">
+            <h3>Beyond Explore & Explain</h3>
+          </a>
+          <p class="where">Outlier Conference 2025</p>
+          <div class="more">
+            <div class="full"><a href="https://www.youtube.com/watch?v=rOj6_NiFAOQ"><img src="images/beyondexploreexplain.webp" alt="Beyond Explore and Explain: Diagnostic Charts and the Question Dimension" width="950" height="1192" loading="lazy"></a></div>
+          <p>This talk expands the classic explore/explain paradigm of data viz by adding "diagnostic charts", the charts you use again and again each time you have new data come in. Discover how focusing on the questions you need answered can make your data visualizations more effective and impactful.</p>
+          <div class="learnmore">
+            <h5>Presentation</h5>
+            <p><a href="https://www.youtube.com/watch?v=rOj6_NiFAOQ">Video</a></p>
+            <p><a href="https://www.figma.com/deck/A4J10RYl6wrzDwBWpRgzz9/Outlier--beyond-explore-explain">Slides</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="everything-is-seasonal">
+          <a class="open" href="#everything-is-seasonal">
+            <img src="images/seasonal.webp" alt="Everything is Seasonal talk at OpenVisConf" width="946" height="804" loading="lazy">
+            <h3>Everything is Seasonal</h3>
+          </a>
+          <p class="where">OpenVisConf</p>
+          <div class="more">
+            <div class="full"><a href="https://www.youtube.com/watch?v=IiF4-g001EQ"><img src="images/seasonal.webp" alt="Everything is Seasonal talk at OpenVisConf" width="946" height="804" loading="lazy"></a></div>
+          <p>In this talk you'll learn why your commute is worse in November than June, why so many babies are born around 8am, and why it's almost always a terrible idea to look at monthly data.</p>
+          <div class="learnmore">
+            <h5>Presentation</h5>
+            <p><a href="https://www.youtube.com/watch?v=IiF4-g001EQ">Video</a></p>
+            <p><a href="https://slides.com/zanarmstrong/everything-is-seasonal">Slides</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="three-tools">
+          <a class="open" href="#three-tools">
+            <img src="images/outlier.webp" alt="Three Simple Flexible Tools talk at Outlier conference" width="1050" height="631" loading="lazy">
+            <h3>Three Simple, Flexible "Tools"</h3>
+          </a>
+          <p class="where">Outlier, Data Visualization Society</p>
+          <div class="more">
+            <div class="full"><a href="https://www.youtube.com/watch?v=W02ZlvulHSY"><img src="images/outlier.webp" alt="Three Simple Flexible Tools talk at Outlier conference" width="1050" height="631" loading="lazy"></a></div>
+          <p>This talk introduces the three simple, flexible "tools" of data visualization: making color meaningful, using small multiples, and making order matter. Furthermore, it shows <em>why</em> these tools are so powerful to reveal information that might have been visible, but not noticeable or attention-grabbing. Most importantly, it demonstrates how practitioners can use these principles to bring their own domain expertise or understanding of the question into their visualizations, and to make their implicit assumptions explicit.</p>
+          <div class="learnmore">
+            <h5>Links</h5>
+            <p><a href="https://www.youtube.com/watch?v=W02ZlvulHSY">Presentation</a></p>
+            <p><a href="https://observablehq.com/@observablehq/examples-three-simple-flexible-tools">Featured visualizations</a></p>
+          </div>
+          </div>
+        </article>
       </div>
+    </div>
 
-      <div class="entry">
-        <h4>Analyzing Time Series</h4>
-        <p class="author">Observable: illustrating techniques</p>
-        <a href="https://observablehq.com/@observablehq/-/collection/analyzing-time-series-data"><img src="images/facetsNotColor.webp" alt="Analyzing time series data with small multiples instead of color"/></a>
-        <p>At Observable, I led this project to illustrate how we can literally change how we look at our data to more effectively analyze data heavily influenced by hour-of-day, day-of-week, and season-of-year patterns. This work was done in collaboration with Ian Johnson and Mike Freeman. Through a series of 6 "stories" we showcase techniques that can be applied to any dataset with values measured each hour or day.</p>
-        <div class="learnmore">
-          <h5>Publication</h5>
-          <p><a href="https://observablehq.com/@observablehq/-/collection/analyzing-time-series-data">Analyzing Time Series collection</a></p>
-        </div>
+    <div class="section">
+      <h2>For Fun & Curiosity</h2>
 
+      <div class="work-grid">
+        <article class="work" id="weather-circles">
+          <a class="open" href="#weather-circles">
+            <img src="images/weathercircles.webp" alt="Weather Circles: hourly weather patterns by city and month" width="1000" height="784" loading="lazy">
+            <h3>Weather Circles (and Lines)</h3>
+          </a>
+          <p class="where">Mark Twain was wrong.</p>
+          <div class="more">
+            <div class="full"><a href="https://weather.zanarmstrong.com/#city=LOS%20ANGELES&metric=cloudCover&colored=1"><img src="images/weathercircles.webp" alt="Weather Circles: hourly weather patterns by city and month" width="1000" height="784" loading="lazy"></a></div>
+          <p>I lost a bet, but made a fun viz. It is colder in January than June in San Francisco, every single hour of the day.</p>
+          <div class="learnmore">
+            <h5>See it Live</h5>
+            <p><a href="https://weather.zanarmstrong.com/#city=LOS%20ANGELES&metric=cloudCover&colored=1">Weather Circles</a></p>
+            <p><a href="https://weatherlines.zanarmstrong.com/#city=LOS%20ANGELES&metric=cloudCover">Weather Lines</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="which-is-bigger">
+          <a class="open" href="#which-is-bigger">
+            <img src="images/bigger.webp" alt="Which is Bigger? map size comparison tool" width="1050" height="939" loading="lazy">
+            <h3>Which is Bigger?</h3>
+          </a>
+          <p class="where">Created because Africa is really big</p>
+          <div class="more">
+            <div class="full"><a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/caa2da1ea1558cdc3357/index.html"><img src="images/bigger.webp" alt="Which is Bigger? map size comparison tool" width="1050" height="939" loading="lazy"></a></div>
+          <p>Everyone who's watched <a href="https://www.youtube.com/watch?v=vVX-PrBRtTY">West Wing</a> knows that Greenland is not as big as it seems in Mercator projections. But, do you have a good intuition for the relative sizes of Saudi Arabia vs. Alaska or Europe vs. Antarctica?</p>
+          <div class="learnmore">
+            <h5>See it Live</h5>
+            <p><a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/caa2da1ea1558cdc3357/index.html">Which is Bigger?</a></p>
+            <h5>Learn more</h5>
+            <p><a href="https://flowingdata.com/2015/07/07/a-more-realistic-perspective-of-country-sizes/">Flowing Data Blog</a></p>
+            <p><a href="https://www.youtube.com/watch?v=GIu-n6ERfOA">Presented at Bay Area D3 Meetup</a></p>
+          </div>
+          </div>
+        </article>
+
+        <article class="work" id="baby-cards">
+          <a class="open" href="#baby-cards">
+            <img src="images/forbabies.webp" alt="High contrast visual cards designed for infant development" width="1000" height="750" loading="lazy">
+            <h3>High Contrast Cards for Babies</h3>
+          </a>
+          <p class="where">Training (human) neural networks for edge detection</p>
+          <div class="more">
+            <div class="full"><img src="images/forbabies.webp" alt="High contrast visual cards designed for infant development" width="1000" height="750" loading="lazy"></div>
+          <p>Young babies love looking at high contrast cards, and the designs make viz-loving new parents smile. </p>
+          </div>
+        </article>
       </div>
+    </div>
 
+    <!-- Project details open here -->
+    <dialog class="viewer" aria-labelledby="viewer-title">
+      <button class="close" type="button" aria-label="Close">&times;</button>
+      <h3 id="viewer-title" tabindex="-1"></h3>
+      <p class="where"></p>
+      <div class="viewer-body"></div>
+    </dialog>
 
-      <div class="entry">
-        <h4>SCAN wastewater to track disease</h4>
-        <p class="author">Stanford University</p>
-        <img src="images/covid.webp" alt="SARS-CoV-2 wastewater monitoring visualization"/>
-        <p>When infected with a disease, we poop fragments of the viral RNA. Sampling sewage and isolating/sequencing the extracted genes therefore provides unique insight into community-level transmission of infectious diseases, including Covid-19. Because "everybody contributes" their poop to the sewage system, tracking viral fragments in wastewater provides data that doesn't rely on individual people going to doctors to get official tests.</p>
-        <p>This <a href="https://www.latimes.com/california/story/2022-03-21/sewage-surveillance-covid-infectious-diseases-future">LA Times article</a> demonstrates the impact that this data has already had on the decisions of public health officials and of doctors making decisions about which drugs they should use to treat patients based on which variant is predominant.</p>
        <!--
           <div class="learnmore">
           <h5>Visualizations</h5>
@@ -705,94 +1060,6 @@
           <p><a href="https://sanjosespotlight.com/researchers-turn-to-human-waste-to-sniff-out-clues-about-covid-19-in-santa-clara-county/">San Jose Spotlight</a></p>
         </div>
         -->
-      </div>
-
-
-      <div class="entry">
-        <h4>Changing How Scientists Create Viz</h4>
-        <p class='author'>Google: Developing & Teaching Best Practices</p>
-        <a href="https://arxiv.org/abs/2002.08973"><img src="images/rapha.webp" alt="Chart showing how test accuracy changes when data augmentation is turned off"></a>
-        <p>My work is not just about specific charts, but also about identifying new best practices and changing how researchers think about using viz more effectively in their own work.</p>
-       
-        <div class="learnmore">
-          <h5>Testimonial</h5>
-          <p><em>"That was probably one of the most valuable hours that I spent in my entire time at 
-        [Google] X, completely shifted my thinking on how I do figures and what is important. Zan's skillset is unique in my experience."</em></p>
-        <p>- Sylvia Smullin - Physicist and ML Researcher</p>
-        </div>
-
-      </div>
-
-
-      <div class="entry">
-        <h4>Gene Expression in the Brain</h4>
-        <p class="author">Yale University</p>
-        <a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/9421e4a7226a4c0b3188db3a2df0d7f1/index.html"><img src="images/yale.webp" alt="Gene expression in the brain visualization for Yale University"/></a>
-        <p>The design emphasized the importance of the two features that made this dataset special: quantitative accuracy and gene expression assayed by cell type.</p>
-        <p>This visualization played a role in the analysis leading to <a href="https://pubmed.ncbi.nlm.nih.gov/29184206/">A multiregional proteomic survey of the postnatal human brain</a> published in Nature Neuroscience</p>
-        
-        <div class="learnmore">
-          <h5>Link</h5>
-          <p><a href="https://cns-celltype-expression.omics.kitchen/#celltypes=&brush=0">Live Tool</a></p>
-        </div>
-      </div>
-
-      <div class="entry">
-        <h4>Contributing to Top Tier Research</h4>
-        <p class="author">Google Applied Science: Materials</p>
-        <a href="https://www.pnas.org/doi/10.1073/pnas.2106042118"><img src="images/jcap.webp" alt="Materials science research visualization with 48 line charts"></a>
-        <p>My first attempt was a beautiful, interactive 3D surface. Unfortunately, it was useless for analyzing the data. Instead, these 48 line charts show 10x more data and focus attention on the most important attributes of the data. Most importantly, the tool informed key research decisions and led to discovering an unexpected scientific phenomenon.</p>
-        <p>My contributions led to being an author in scientific research published in Proceedings of the National Academy of Sciences (PNAS), the world's second most cited scientific journal.</p>
-
-        <div class="learnmore">
-          <h5>Published Research</h5>
-          <p><a href="https://www.pnas.org/doi/10.1073/pnas.2106042118">Discovery of complex oxides via automated experiments and data science</a></p>
-          <h5>Discussing the visualization techniques</h5>
-          <p><a href="https://www.youtube.com/watch?v=p8EtCUyLxIE&amp;t=882s">Data Vis for Analysis</a></p>
-        </div>
-
-      </div>
-
-
-      <div class="entry">
-        <h4>Informing ML feature space</h4>
-        <p class='author'>Google: Viz + ML</p>
-        <a href="https://www.biorxiv.org/content/10.1101/2021.08.06.453272v1"><img src="images/algae.webp" alt="ML feature space visualization for algae cultivation optimization"></a>
-        <p>A common problem in ML is understanding the interconnected relationships among 3 to 20 potential features in a dataset to identify what combinations of features most affect a "score" variable. My key data visualization insight was identifying that if we discretized the continuous score function into "bad, meh, good, better, and best" categories we could much more effectively use color and small multiples to scan the space of pairwise interactions. This was especially important in this study where the ML algorithms informed growing conditions for algae, so measuring the effectiveness of a particular set of parameters was costly and time-consuming because it required actually growing the algae in the lab.</p>
-        <div class="learnmore">
-          <h5>Research</h5>
-          <p><a href="https://www.biorxiv.org/content/10.1101/2021.08.06.453272v1">Machine Learning Optimization of Photosynthetic Microbe Cultivation and Recombinant Protein Production</a></p>
-        </div>
-
-      </div>
-
-      <div class="entry">
-        <h4>Viz for Scientific Communication</h4>
-        <p class="author">Google: Advising</p>
-        <a href="https://www.nature.com/articles/s41598-019-47148-x"><img src="images/bangbang.webp" alt="Scientific communication visualization example"></a>
-        <p>While my primary role on the Applied Science team was creating visualizations for analysis & discovery, I also advised researchers across the team on how to more effectively communicate their results.</p>
-        <p>The "curse of knowledge" bias is especially challenging in transitioning from analysis to communication: once you know what's important about the data in the chart, it's hard to imagine that someone else looking at the same chart wouldn't see the same thing.</p>
-        <div class="learnmore">
-          <h5>Featured Publications</h5>
-          <p class="sci"><a href="https://www.nature.com/articles/s41598-019-47148-x">Optimization of Molecules via Deep Reinforcement Learning</a></p>
-          <p class="sci"><a href="https://doi.org/10.1126/sciadv.aaz1708">A Bayesian experimental autonomous researcher for mechanical design.</a></p>
-          <p class="sci"><a href="https://research.google/pubs/pub49247/">Machine learning on DNA-encoded libraries: A new paradigm for hit-finding</a></p>
-          <p class="sci"><a href="https://research.google/pubs/pub49097/">Quantum Optimization with a Novel Gibbs Objective Function and Ansatz Architecture Search</a></p>
-          <p class="sci"><a href="https://research.google/pubs/pub49488/">Investigating Quantum Approximate Optimization Algorithms under Bang-bang Protocols</a></p>
-          <p class="sci"><a href="https://www.biorxiv.org/content/10.1101/2020.11.13.380576v1.full.pdf">Deep learning and automated Cell Painting reveal Parkinson's disease-specific signatures in primary patient fibroblasts</a></p>
-        </div>
-      </div>
-
-
-
-      <div class="entry">
-        <h4>Covid Response</h4>
-        <p class="author">Google: Data Viz Hub</p>
-        <img src="images/mobility.webp" alt="Google Community Mobility Reports visualization"/>
-        <p>In March of 2020, I founded and led the Data Viz Hub: a group of Googlers with data viz skills lending their expertise to projects across Google related to Covid-19. For example, our group contributed to the Google Search and News teams' visualizations of covid statistics.</p>
-        <p>Additionally, <a href="https://roadtolarissa.com/">Adam Pearce</a> and I collaborated to create  <a href="https://support.google.com/covid19-mobility/answer/9825414?hl=en&ref_topic=9822927">visualizations</a> and <a href="https://support.google.com/covid19-mobility/checklist/9834261?hl=en&ref_topic=9822927">thought questions</a> to contextualize the data in Google's Community Mobility Reports.</p>
-
-      </div>
 
       <!--
       <div class="entry">
@@ -802,14 +1069,6 @@
         <p>I developed practice exercises for the data visualization chapter of this college-level textbook: <a href="https://www.wileyplus.com/math-and-statistics/lock-statistics-unlocking-the-power-of-data-2e-eprof13947">Statistics: Unlocking the Power of Data</a>.</p>
       </div>
       -->
-      
-
-    </div>
-
-
-    <div  class="section">
-
-      <h2>For Fun & Curiosity</h2>
 
       <!--
       <div class="entry">
@@ -841,35 +1100,6 @@
       </div>
       -->
 
-      <div class="entry">
-        <h4>Weather Circles (and Lines)</h4>
-        <p class="author">Mark Twain was wrong.</p>
-        <a href="https://weather.zanarmstrong.com/#city=LOS%20ANGELES&metric=cloudCover&colored=1"><img src="images/weathercircles.webp" alt="Weather Circles: hourly weather patterns by city and month"/></a>
-        <p>I lost a bet, but made a fun viz. It is colder in January than June in San Francisco, every single hour of the day.</p>
-
-        <div class="learnmore">
-          <h5>See it Live</h5>
-          <p><a href="https://weather.zanarmstrong.com/#city=LOS%20ANGELES&metric=cloudCover&colored=1">Weather Circles</a></p>
-          <p><a href="https://weatherlines.zanarmstrong.com/#city=LOS%20ANGELES&metric=cloudCover">Weather Lines</a></p>
-        </div>
-      </div>
-
-      <div class="entry">
-        <h4>Which is Bigger?</h4>
-        <p class="author">Created because Africa is really big</p>
-        <a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/caa2da1ea1558cdc3357/index.html"><img src="images/bigger.webp" alt="Which is Bigger? map size comparison tool"/></a>
-        <p>Everyone who's watched <a href="https://www.youtube.com/watch?v=vVX-PrBRtTY">West Wing</a> knows that Greenland is not as big as it seems in Mercator projections. But, do you have a good intuition for the relative sizes of Saudi Arabia vs. Alaska or Europe vs. Antarctica?</p>
-
-        <div class="learnmore">
-          <h5>See it Live</h5>
-          <p><a href="https://blocks.roadtolarissa.com/zanarmstrong/raw/caa2da1ea1558cdc3357/index.html">Which is Bigger?</a></p>
-          <h5>Learn more</h5>
-          <p><a href="https://flowingdata.com/2015/07/07/a-more-realistic-perspective-of-country-sizes/">Flowing Data Blog</a></p>
-          <p><a href="https://www.youtube.com/watch?v=GIu-n6ERfOA">Presented at Bay Area D3 Meetup</a></p>
-        </div>
-
-      </div>
-
       <!--
       <div class="entry">
         <h4>Perceptual Uniformity vs. Distance</h4>
@@ -898,15 +1128,6 @@
 
       </div>
 -->
-
-      <div class="entry">
-        <h4>High Contrast Cards for Babies</h4>
-        <p class="author">Training (human) neural networks for edge detection</p>
-        <img src="images/forbabies.webp" alt="High contrast visual cards designed for infant development"/>
-        <p>Young babies love looking at high contrast cards, and the designs make viz-loving new parents smile. </p>
-      </div>
-
-    </div>
 
     <!--
     <div class="section">
@@ -986,6 +1207,98 @@
     </div>
 
   <div style="clear:both;">&nbsp;</div>
+
+<script>
+  // Stack project cards in columns, keeping their order, and open details on click
+  (function () {
+    var root = document.documentElement;
+    var viewer = document.querySelector('.viewer');
+    if (!viewer || !viewer.showModal) return;
+    root.classList.add('js');
+
+    var grids = [].slice.call(document.querySelectorAll('.work-grid'));
+
+    function stack(grid) {
+      var style = getComputedStyle(grid);
+      var columns = style.gridTemplateColumns.split(' ').length;
+      var gap = 32;
+      var cards = [].slice.call(grid.children);
+      grid.style.rowGap = columns > 1 ? '0' : '';
+      grid.style.gridAutoRows = columns > 1 ? '1px' : '';
+      var heights = cards.map(function (card) { return Math.ceil(card.getBoundingClientRect().height); });
+      var bottoms = [];
+      for (var i = 0; i < columns; i++) bottoms.push(0);
+      cards.forEach(function (card, n) {
+        if (columns === 1) { card.style.gridArea = ''; return; }
+        // The next card goes in the shortest column, leftmost if tied
+        var c = bottoms.indexOf(Math.min.apply(null, bottoms));
+        var size = heights[n] + gap;
+        card.style.gridColumn = String(c + 1);
+        card.style.gridRow = (bottoms[c] + 1) + ' / span ' + size;
+        bottoms[c] += size;
+      });
+    }
+
+    function stackAll() { grids.forEach(stack); }
+    stackAll();
+    window.addEventListener('resize', stackAll);
+    window.addEventListener('load', stackAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(stackAll);
+
+    var body = viewer.querySelector('.viewer-body');
+    var opener = null;
+
+    function show(card) {
+      viewer.querySelector('h3').textContent = card.querySelector('h3').textContent;
+      viewer.querySelector('.where').textContent = card.querySelector('.where').textContent;
+      body.innerHTML = card.querySelector('.more').innerHTML;
+      if (!viewer.open) viewer.showModal();
+      viewer.scrollTop = 0;
+      viewer.querySelector('h3').focus();
+    }
+
+    function cardFromHash() {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      return el && el.classList.contains('work') ? el : null;
+    }
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('.work .open');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+      event.preventDefault();
+      opener = link;
+      // Some embedded previews block history changes; the details still open
+      try { history.pushState(null, '', link.getAttribute('href')); } catch (error) {}
+      show(link.closest('.work'));
+    });
+
+    // The browser's back button closes the details
+    window.addEventListener('popstate', function () {
+      var card = cardFromHash();
+      if (card) show(card);
+      else if (viewer.open) viewer.close();
+    });
+
+    viewer.querySelector('.close').addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('click', function (event) {
+      if (event.target !== viewer) return;
+      var box = viewer.getBoundingClientRect();
+      var inside = event.clientX >= box.left && event.clientX <= box.right &&
+        event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) viewer.close();
+    });
+    viewer.addEventListener('close', function () {
+      if (cardFromHash()) history.replaceState(null, '', location.pathname + location.search);
+      if (opener) opener.focus({ preventScroll: true });
+    });
+
+    var linked = cardFromHash();
+    if (linked) {
+      opener = linked.querySelector('.open');
+      show(linked);
+    }
+  })();
+</script>
 
 </body>
 </html>
