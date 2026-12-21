@@ -212,7 +212,8 @@
       color: #777;
     }
 
-    .entry .credit {
+    .entry .credit,
+    .viewer .credit {
       margin: 0.25em 0 1em 0;
       font-size: 13px;
       color: #999;
@@ -431,7 +432,7 @@
     }
 
     .work .open:focus-visible {
-      outline: 3px solid #e07340;
+      outline: 3px solid #333;
       outline-offset: 4px;
       border-radius: 10px;
     }
@@ -482,7 +483,7 @@
       max-height: calc(100vh - 32px);
       padding: 28px;
       border: 0;
-      border-top: 6px solid #e07340;
+      border-top: 8px solid var(--accent, #e07340);
       border-radius: 6px;
       overflow-y: auto;
     }
@@ -667,7 +668,7 @@
       </details>
 
       <div class="work-grid">
-        <article class="work lead" id="babies">
+        <article class="work lead" id="babies" style="--accent: #2d849e">
           <a class="open" href="#babies">
             <img src="images/babiesshort.webp" alt="Why are So Many Babies Born Around 8am visualization in Scientific American" width="590" height="340" loading="lazy">
             <h3>Why are so many babies born around 8am?</h3>
@@ -692,7 +693,7 @@
           </div>
         </article>
 
-        <article class="work lead" id="materials">
+        <article class="work lead" id="materials" style="--accent: #bccba4">
           <a class="open" href="#materials">
             <img src="images/jcap.webp" alt="Materials science research visualization with 48 line charts" width="1050" height="661" loading="lazy">
             <h3>48 line charts that led to an unexpected discovery</h3>
@@ -712,7 +713,7 @@
           </div>
         </article>
 
-        <article class="work lead" id="wastewater">
+        <article class="work lead" id="wastewater" style="--accent: #41629a">
           <a class="open" href="#wastewater">
             <img src="images/covid.webp" alt="SARS-CoV-2 wastewater monitoring visualization" width="1050" height="592" loading="lazy">
             <h3>Tracking disease through wastewater</h3>
@@ -726,7 +727,7 @@
           </div>
         </article>
 
-        <article class="work" id="metagenomics">
+        <article class="work" id="metagenomics" style="--accent: #b83246">
           <a class="open" href="#metagenomics">
             <img src="images/metaga.webp" alt="Metagenomics visualization exhibited at SFMOMA and Cooper Hewitt" width="924" height="560" loading="lazy">
             <h3>Mapping the genetics of micro-ecosystems</h3>
@@ -745,7 +746,7 @@
           </div>
         </article>
 
-        <article class="work" id="activation-atlas">
+        <article class="work" id="activation-atlas" style="--accent: #468636">
           <a class="open" href="#activation-atlas">
             <img src="images/atlas.webp" alt="Activation Atlas visualization showing AI model feature maps" width="794" height="828" loading="lazy">
             <h3>Seeing through the eyes of an AI model</h3>
@@ -763,7 +764,7 @@
           </div>
         </article>
 
-        <article class="work" id="comet-chart">
+        <article class="work" id="comet-chart" style="--accent: #e03125">
           <a class="open" href="#comet-chart">
             <img src="images/comet.webp" alt="Comet chart for visualizing Simpson's Paradox and mix effects" width="752" height="606" loading="lazy">
             <h3>A chart that reveals Simpson's Paradox</h3>
@@ -789,7 +790,7 @@
           </div>
         </article>
 
-        <article class="work" id="malaria">
+        <article class="work" id="malaria" style="--accent: #fed701">
           <a class="open" href="#malaria">
             <img src="images/malaria.webp" alt="Malaria drug discovery data visualization" width="1050" height="362" loading="lazy">
             <h3>Searching for new malaria drugs</h3>
@@ -806,7 +807,7 @@
           </div>
         </article>
 
-        <article class="work" id="time-series">
+        <article class="work" id="time-series" style="--accent: #d44d8d">
           <a class="open" href="#time-series">
             <img src="images/facetsNotColor.webp" alt="Analyzing time series data with small multiples instead of color" width="1050" height="1016" loading="lazy">
             <h3>Six stories about hourly, daily, and seasonal patterns</h3>
@@ -822,7 +823,7 @@
           </div>
         </article>
 
-        <article class="work" id="brain">
+        <article class="work" id="brain" style="--accent: #78a5d1">
           <a class="open" href="#brain">
             <img src="images/yale.webp" alt="Gene expression in the brain visualization for Yale University" width="750" height="547" loading="lazy">
             <h3>Gene expression in the brain, by cell type</h3>
@@ -839,7 +840,7 @@
           </div>
         </article>
 
-        <article class="work" id="algae">
+        <article class="work" id="algae" style="--accent: #37a451">
           <a class="open" href="#algae">
             <img src="images/algae.webp" alt="ML feature space visualization for algae cultivation optimization" width="699" height="656" loading="lazy">
             <h3>Finding what makes algae grow best</h3>
@@ -855,7 +856,7 @@
           </div>
         </article>
 
-        <article class="work" id="best-practices">
+        <article class="work" id="best-practices" style="--accent: #64afc1">
           <a class="open" href="#best-practices">
             <img src="images/rapha.webp" alt="Chart showing how test accuracy changes when data augmentation is turned off" width="1050" height="286" loading="lazy">
             <h3>Changing how scientists make charts</h3>
@@ -873,7 +874,7 @@
           </div>
         </article>
 
-        <article class="work" id="communication">
+        <article class="work" id="communication" style="--accent: #48139c">
           <a class="open" href="#communication">
             <img src="images/bangbang.webp" alt="Scientific communication visualization example" width="1050" height="420" loading="lazy">
             <h3>Helping researchers communicate their results</h3>
@@ -895,7 +896,7 @@
           </div>
         </article>
 
-        <article class="work" id="covid">
+        <article class="work" id="covid" style="--accent: #6691e3">
           <a class="open" href="#covid">
             <img src="images/mobility.webp" alt="Google Community Mobility Reports visualization" width="1050" height="426" loading="lazy">
             <h3>Putting Covid-19 data in context</h3>
@@ -914,7 +915,7 @@
       <h2>Talks & teaching</h2>
 
       <div class="work-grid four">
-        <article class="work" id="design-of-data">
+        <article class="work" id="design-of-data" style="--accent: #8d559a">
           <a class="open" href="#design-of-data">
             <img src="images/designofdata.webp" alt="Design of Data course at Stanford d.school" width="1050" height="787" loading="lazy">
             <h3>Design of Data, a 10-week course</h3>
@@ -932,7 +933,7 @@
           </div>
         </article>
 
-        <article class="work" id="beyond-explore-explain">
+        <article class="work" id="beyond-explore-explain" style="--accent: #59afa4">
           <a class="open" href="#beyond-explore-explain">
             <img src="images/beyondexploreexplain.webp" alt="Beyond Explore and Explain: Diagnostic Charts and the Question Dimension" width="950" height="1192" loading="lazy">
             <h3>Beyond Explore & Explain</h3>
@@ -949,7 +950,7 @@
           </div>
         </article>
 
-        <article class="work" id="everything-is-seasonal">
+        <article class="work" id="everything-is-seasonal" style="--accent: #774a17">
           <a class="open" href="#everything-is-seasonal">
             <img src="images/seasonal.webp" alt="Everything is Seasonal talk at OpenVisConf" width="946" height="804" loading="lazy">
             <h3>Everything is Seasonal</h3>
@@ -966,7 +967,7 @@
           </div>
         </article>
 
-        <article class="work" id="three-tools">
+        <article class="work" id="three-tools" style="--accent: #355b85">
           <a class="open" href="#three-tools">
             <img src="images/outlier.webp" alt="Three Simple Flexible Tools talk at Outlier conference" width="1050" height="631" loading="lazy">
             <h3>Three Simple, Flexible "Tools"</h3>
@@ -989,7 +990,7 @@
       <h2>For Fun & Curiosity</h2>
 
       <div class="work-grid">
-        <article class="work" id="weather-circles">
+        <article class="work" id="weather-circles" style="--accent: #f38529">
           <a class="open" href="#weather-circles">
             <img src="images/weathercircles.webp" alt="Weather Circles: hourly weather patterns by city and month" width="1000" height="784" loading="lazy">
             <h3>Weather Circles (and Lines)</h3>
@@ -1006,7 +1007,7 @@
           </div>
         </article>
 
-        <article class="work" id="which-is-bigger">
+        <article class="work" id="which-is-bigger" style="--accent: #83d782">
           <a class="open" href="#which-is-bigger">
             <img src="images/bigger.webp" alt="Which is Bigger? map size comparison tool" width="1050" height="939" loading="lazy">
             <h3>Which is Bigger?</h3>
@@ -1025,7 +1026,7 @@
           </div>
         </article>
 
-        <article class="work" id="baby-cards">
+        <article class="work" id="baby-cards" style="--accent: #c8c1af">
           <a class="open" href="#baby-cards">
             <img src="images/forbabies.webp" alt="High contrast visual cards designed for infant development" width="1000" height="750" loading="lazy">
             <h3>High Contrast Cards for Babies</h3>
@@ -1253,6 +1254,8 @@
       viewer.querySelector('h3').textContent = card.querySelector('h3').textContent;
       viewer.querySelector('.where').textContent = card.querySelector('.where').textContent;
       body.innerHTML = card.querySelector('.more').innerHTML;
+      // Each project sets an accent color taken from its image
+      viewer.style.setProperty('--accent', card.style.getPropertyValue('--accent'));
       if (!viewer.open) viewer.showModal();
       viewer.scrollTop = 0;
       viewer.querySelector('h3').focus();
